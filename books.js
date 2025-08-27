@@ -1,7 +1,7 @@
 export const sampleBooks = [
   {
     title: "The Hidden Path",
-    author: "689e762a57ba1d5f5feff7ac",
+    author: "68aa759718a7c19d7ee914cd",
     description:
       "An epic journey through forgotten lands filled with magic and mystery.",
     price: 19.99,
@@ -12,7 +12,7 @@ export const sampleBooks = [
   },
   {
     title: "Silent Echoes",
-    author: "689e762a57ba1d5f5feff7ac",
+    author: "68aa759718a7c19d7ee914cc",
     description: "A thrilling mystery novel that unravels dark family secrets.",
     price: 14.99,
     cover: "paperback",
@@ -22,7 +22,7 @@ export const sampleBooks = [
   },
   {
     title: "Winds of Tomorrow",
-    author: "689e762a57ba1d5f5feff7ac",
+    author: "68aa759718a7c19d7ee914cb",
     description:
       "A futuristic sci-fi adventure exploring the limits of humanity.",
     price: 9.99,
@@ -34,7 +34,7 @@ export const sampleBooks = [
 
   {
     title: "Shadows and Light",
-    author: "689e75f4b24fcc6f2d21fe85",
+    author: "68aa759718a7c19d7ee914cd",
     description:
       "A poetic exploration of love, grief, and the human condition.",
     price: 12.5,
@@ -45,7 +45,7 @@ export const sampleBooks = [
   },
   {
     title: "The Iron Crown",
-    author: "689e75f4b24fcc6f2d21fe85",
+    author: "68aa759718a7c19d7ee914cc",
     description:
       "A medieval fantasy of kingdoms, betrayals, and a fight for power.",
     price: 21.0,
@@ -56,7 +56,7 @@ export const sampleBooks = [
   },
   {
     title: "Ocean of Dreams",
-    author: "689e75f4b24fcc6f2d21fe85",
+    author: "68aa759718a7c19d7ee914cb",
     description:
       "An inspiring tale of resilience and the search for freedom at sea.",
     price: 16.75,
@@ -68,7 +68,7 @@ export const sampleBooks = [
 
   {
     title: "Whispers in the Dark",
-    author: "689e757cc05a24a2d554586c",
+    author: "68aa759718a7c19d7ee914cd",
     description: "A horror story that delves into the psychology of fear.",
     price: 18.99,
     cover: "hardcover",
@@ -78,7 +78,7 @@ export const sampleBooks = [
   },
   {
     title: "Fragments of Time",
-    author: "689e757cc05a24a2d554586c",
+    author: "68aa759718a7c19d7ee914cc",
     description:
       "A historical fiction weaving real events with personal drama.",
     price: 13.99,
@@ -89,7 +89,7 @@ export const sampleBooks = [
   },
   {
     title: "Digital Horizon",
-    author: "689e757cc05a24a2d554586c",
+    author: "68aa759718a7c19d7ee914cb",
     description:
       "A cyberpunk novel exploring AI, humanity, and the digital frontier.",
     price: 11.5,

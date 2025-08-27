@@ -39,8 +39,14 @@ app.get("/", (req, res) => {
 
 //!apply middlware
 app.use(express.json());
+// Parse URL-encoded form bodies (for <form method="POST"> submissions)
+app.use(express.urlencoded({ extended: true }));
 
 app.use(logger);
+
+//!
+
+app.set("view engine", "ejs");
 
 //!user router
 app.use("/api/employees", employeesRoute);

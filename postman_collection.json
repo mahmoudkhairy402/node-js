@@ -1,0 +1,108 @@
+{
+  "info": {
+    "_postman_id": "node-js-api-collection",
+    "name": "Node JS API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Postman collection for the Node JS project routes"
+  },
+  "item": [
+    {
+      "name": "Employees",
+      "item": [
+        {
+          "name": "Get all employees",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{auth_token}}", "type": "text" }
+            ],
+            "url": { "raw": "{{base_url}}/api/employees", "host": ["{{base_url}}"], "path": ["api","employees"] }
+          }
+        },
+        {
+          "name": "Get employee by id",
+          "request": {
+            "method": "GET",
+            "header": [ { "key": "Authorization", "value": "Bearer {{auth_token}}", "type": "text" } ],
+            "url": { "raw": "{{base_url}}/api/employees/:id", "host": ["{{base_url}}"], "path": ["api","employees",":id"] }
+          }
+        },
+        {
+          "name": "Create employee",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{auth_token}}", "type": "text" },
+              { "key": "Content-Type", "value": "application/json", "type": "text" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"John\",\n  \"age\": 30,\n  \"position\": \"Developer\"\n}"
+            },
+            "url": { "raw": "{{base_url}}/api/employees/addEmp", "host": ["{{base_url}}"], "path": ["api","employees","addEmp"] }
+          }
+        },
+        {
+          "name": "Update employee",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{auth_token}}", "type": "text" },
+              { "key": "Content-Type", "value": "application/json", "type": "text" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"John Updated\",\n  \"age\": 31,\n  \"position\": \"Senior Developer\"\n}" },
+            "url": { "raw": "{{base_url}}/api/employees/Update/:id", "host": ["{{base_url}}"], "path": ["api","employees","Update",":id"] }
+          }
+        },
+        {
+          "name": "Delete employee",
+          "request": {
+            "method": "DELETE",
+            "header": [ { "key": "Authorization", "value": "Bearer {{auth_token}}", "type": "text" } ],
+            "url": { "raw": "{{base_url}}/api/employees/Delete/:id", "host": ["{{base_url}}"], "path": ["api","employees","Delete",":id"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Authors",
+      "item": [
+        {
+          "name": "Get all authors",
+          "request": { "method": "GET", "header": [ { "key":"Authorization","value":"Bearer {{auth_token}}","type":"text" } ], "url": { "raw": "{{base_url}}/api/authors", "host":["{{base_url}}"], "path":["api","authors"] } }
+        },
+        { "name": "Get author by id", "request": { "method":"GET","header":[{"key":"Authorization","value":"Bearer {{auth_token}}","type":"text"}],"url":{"raw":"{{base_url}}/api/authors/:id","host":["{{base_url}}"],"path":["api","authors",":id"]} } },
+        { "name":"Create author","request":{ "method":"POST","header":[{"key":"Authorization","value":"Bearer {{auth_token}}","type":"text"},{"key":"Content-Type","value":"application/json","type":"text"}],"body":{"mode":"raw","raw":"{\n  \"name\": \"Alice Author\",\n  \"email\": \"alice@example.com\",\n  \"address\": \"Cairo, Egypt\",\n  \"image\": \"http://example.com/image.jpg\"\n}"},"url":{"raw":"{{base_url}}/api/authors/add","host":["{{base_url}}"],"path":["api","authors","add"]} } },
+        { "name":"Delete author","request":{ "method":"DELETE","header":[{"key":"Authorization","value":"Bearer {{auth_token}}","type":"text"}],"url":{"raw":"{{base_url}}/api/authors/delete/:id","host":["{{base_url}}"],"path":["api","authors","delete",":id"]} } },
+        { "name":"Update author","request":{ "method":"PUT","header":[{"key":"Authorization","value":"Bearer {{auth_token}}","type":"text"},{"key":"Content-Type","value":"application/json","type":"text"}],"body":{"mode":"raw","raw":"{\n  \"name\": \"Updated Name\",\n  \"email\": \"updated@example.com\",\n  \"address\": \"Giza, Egypt\",\n  \"image\": \"http://example.com/new.jpg\"\n}"},"url":{"raw":"{{base_url}}/api/authors/update/:id","host":["{{base_url}}"],"path":["api","authors","update",":id"]} } }
+      ]
+    },
+    {
+      "name": "Books",
+      "item": [
+        { "name":"Get all books (with optional query params)", "request":{ "method":"GET","header":[{"key":"Authorization","value":"Bearer {{auth_token}}","type":"text"}],"url":{"raw":"{{base_url}}/api/books?author=<authorId>&title=<title>&page=1&limit=10","host":["{{base_url}}"],"path":["api","books"],"query":[{"key":"author","value":""},{"key":"title","value":""},{"key":"page","value":"1"},{"key":"limit","value":"10"}] } } },
+        { "name":"Get book by id","request":{ "method":"GET","header":[{"key":"Authorization","value":"Bearer {{auth_token}}","type":"text"}],"url":{"raw":"{{base_url}}/api/books/:id","host":["{{base_url}}"],"path":["api","books",":id"]} } },
+        { "name":"Get books by author","request":{ "method":"GET","header":[{"key":"Authorization","value":"Bearer {{auth_token}}","type":"text"}],"url":{"raw":"{{base_url}}/api/books/author/:id","host":["{{base_url}}"],"path":["api","books","author",":id"]} } },
+        { "name":"Create book","request":{ "method":"POST","header":[{"key":"Authorization","value":"Bearer {{auth_token}}","type":"text"},{"key":"Content-Type","value":"application/json","type":"text"}],"body":{"mode":"raw","raw":"{\n  \"title\": \"My Book\",\n  \"author\": \"<authorId>\",\n  \"genre\": \"Fiction\",\n  \"price\": 19.99\n}"},"url":{"raw":"{{base_url}}/api/books/add","host":["{{base_url}}"],"path":["api","books","add"]} } },
+        { "name":"Delete book","request":{ "method":"DELETE","header":[{"key":"Authorization","value":"Bearer {{auth_token}}","type":"text"}],"url":{"raw":"{{base_url}}/api/books/:id","host":["{{base_url}}"],"path":["api","books",":id"]} } },
+        { "name":"Update book","request":{ "method":"PUT","header":[{"key":"Authorization","value":"Bearer {{auth_token}}","type":"text"},{"key":"Content-Type","value":"application/json","type":"text"}],"body":{"mode":"raw","raw":"{\n  \"title\": \"Updated Book\",\n  \"author\": \"<authorId>\",\n  \"genre\": \"Non-fiction\",\n  \"price\": 24.99\n}"},"url":{"raw":"{{base_url}}/api/books/update/:id","host":["{{base_url}}"],"path":["api","books","update",":id"]} } }
+      ]
+    },
+    {
+      "name": "Auth",
+      "item": [
+        { "name":"Register (create user)", "request":{ "method":"POST","header":[{"key":"Content-Type","value":"application/json","type":"text"}],"body":{"mode":"raw","raw":"{\n  \"userName\": \"tester\",\n  \"email\": \"test@example.com\",\n  \"password\": \"secret123\"\n}"},"url":{"raw":"{{base_url}}/api/auth/register","host":["{{base_url}}"],"path":["api","auth","register"]} } },
+        { "name":"Login (get token)", "request":{ "method":"POST","header":[{"key":"Content-Type","value":"application/json","type":"text"}],"body":{"mode":"raw","raw":"{\n  \"email\": \"test@example.com\",\n  \"password\": \"secret123\"\n}"},"url":{"raw":"{{base_url}}/api/auth/login","host":["{{base_url}}"],"path":["api","auth","login"]} } }
+      ]
+    },
+    {
+      "name": "Users",
+      "item": [
+        { "name":"Get all users (admin)", "request":{ "method":"GET","header":[{"key":"Authorization","value":"Bearer {{auth_token}}","type":"text"}],"url":{"raw":"{{base_url}}/api/users","host":["{{base_url}}"],"path":["api","users"]} } },
+        { "name":"Get user by id","request":{ "method":"GET","header":[{"key":"Authorization","value":"Bearer {{auth_token}}","type":"text"}],"url":{"raw":"{{base_url}}/api/users/:id","host":["{{base_url}}"],"path":["api","users",":id"]} } },
+        { "name":"Update user","request":{ "method":"PUT","header":[{"key":"Authorization","value":"Bearer {{auth_token}}","type":"text"},{"key":"Content-Type","value":"application/json","type":"text"}],"body":{"mode":"raw","raw":"{\n  \"userName\": \"newname\",\n  \"password\": \"newpass123\"\n}"},"url":{"raw":"{{base_url}}/api/users/update/:id","host":["{{base_url}}"],"path":["api","users","update",":id"]} } },
+        { "name":"Delete user","request":{ "method":"DELETE","header":[{"key":"Authorization","value":"Bearer {{auth_token}}","type":"text"}],"url":{"raw":"{{base_url}}/api/users/delete/:id","host":["{{base_url}}"],"path":["api","users","delete",":id"]} } }
+      ]
+    }
+  ]
+}

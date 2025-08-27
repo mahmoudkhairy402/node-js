@@ -1,4 +1,5 @@
 import mongoose from "mongoose";
+import joi from "joi";
 
 const autherSchema = new mongoose.Schema(
   {
@@ -21,8 +22,8 @@ const autherSchema = new mongoose.Schema(
     },
     image: {
       type: String,
-      required: true,
       trim: true,
+      required: false,
     },
   },
   {

@@ -1,0 +1,158 @@
+{
+  "info": {
+    "_postman_id": "generated-collection-1",
+    "name": "node-js API (token header)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Generated Postman collection for the project - uses header 'token' for auth"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5001/api"
+    },
+    {
+      "key": "token",
+      "value": "REPLACE_WITH_TOKEN"
+    }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"user1\",\n  \"email\": \"user1@example.com\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "register"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user1@example.com\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Authors",
+      "item": [
+        {
+          "name": "Get All Authors",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "token", "value": "{{token}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/authors/",
+              "host": ["{{baseUrl}}"],
+              "path": ["authors", ""]
+            }
+          }
+        },
+        {
+          "name": "Get Author By Id",
+          "request": {
+            "method": "GET",
+            "header": [ { "key": "token", "value": "{{token}}" } ],
+            "url": { "raw": "{{baseUrl}}/authors/:id", "host": ["{{baseUrl}}"], "path": ["authors", ":id"] }
+          }
+        },
+        {
+          "name": "Add Author (form-data)",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "token", "value": "{{token}}" } ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "name", "type": "text", "value": "Author Name" },
+                { "key": "email", "type": "text", "value": "author@example.com" },
+                { "key": "address", "type": "text", "value": "Address" },
+                { "key": "image", "type": "file", "src": [] }
+              ]
+            },
+            "url": { "raw": "{{baseUrl}}/authors/add", "host": ["{{baseUrl}}"], "path": ["authors", "add"] }
+          }
+        },
+        {
+          "name": "Update Author",
+          "request": {
+            "method": "PUT",
+            "header": [ { "key": "token", "value": "{{token}}" } ],
+            "body": { "mode": "raw", "raw": "{ \"name\": \"New\" }" },
+            "url": { "raw": "{{baseUrl}}/authors/update/:id", "host": ["{{baseUrl}}"], "path": ["authors", "update", ":id"] }
+          }
+        },
+        {
+          "name": "Delete Author",
+          "request": {
+            "method": "DELETE",
+            "header": [ { "key": "token", "value": "{{token}}" } ],
+            "url": { "raw": "{{baseUrl}}/authors/delete/:id", "host": ["{{baseUrl}}"], "path": ["authors", "delete", ":id"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Books",
+      "item": [
+        { "name": "Get All Books", "request": { "method": "GET", "header": [ { "key": "token", "value": "{{token}}" } ], "url": { "raw": "{{baseUrl}}/books/", "host": ["{{baseUrl}}"], "path": ["books", ""] } } },
+        { "name": "Get Book By Id", "request": { "method": "GET", "header": [ { "key": "token", "value": "{{token}}" } ], "url": { "raw": "{{baseUrl}}/books/:id", "host": ["{{baseUrl}}"], "path": ["books", ":id"] } } },
+        { "name": "Get Books By Author", "request": { "method": "GET", "header": [ { "key": "token", "value": "{{token}}" } ], "url": { "raw": "{{baseUrl}}/books/author/:id", "host": ["{{baseUrl}}"], "path": ["books", "author", ":id"] } } },
+        { "name": "Add Book", "request": { "method": "POST", "header": [ { "key": "token", "value": "{{token}}" } ], "body": { "mode": "raw", "raw": "{ \"title\": \"Book\", \"author\": \"authorId\" }" }, "url": { "raw": "{{baseUrl}}/books/add", "host": ["{{baseUrl}}"], "path": ["books", "add"] } } },
+        { "name": "Update Book", "request": { "method": "PUT", "header": [ { "key": "token", "value": "{{token}}" } ], "body": { "mode": "raw", "raw": "{ \"title\": \"New Title\" }" }, "url": { "raw": "{{baseUrl}}/books/update/:id", "host": ["{{baseUrl}}"], "path": ["books", "update", ":id"] } } },
+        { "name": "Delete Book", "request": { "method": "DELETE", "header": [ { "key": "token", "value": "{{token}}" } ], "url": { "raw": "{{baseUrl}}/books/:id", "host": ["{{baseUrl}}"], "path": ["books", ":id"] } } }
+      ]
+    },
+    {
+      "name": "Users",
+      "item": [
+        { "name": "Get All Users", "request": { "method": "GET", "header": [ { "key": "token", "value": "{{token}}" } ], "url": { "raw": "{{baseUrl}}/users/", "host": ["{{baseUrl}}"], "path": ["users", ""] } } },
+        { "name": "Get User By Id", "request": { "method": "GET", "header": [ { "key": "token", "value": "{{token}}" } ], "url": { "raw": "{{baseUrl}}/users/:id", "host": ["{{baseUrl}}"], "path": ["users", ":id"] } } },
+        { "name": "Update User", "request": { "method": "PUT", "header": [ { "key": "token", "value": "{{token}}" } ], "body": { "mode": "raw", "raw": "{ \"username\": \"newname\" }" }, "url": { "raw": "{{baseUrl}}/users/update/:id", "host": ["{{baseUrl}}"], "path": ["users", "update", ":id"] } } },
+        { "name": "Delete User", "request": { "method": "DELETE", "header": [ { "key": "token", "value": "{{token}}" } ], "url": { "raw": "{{baseUrl}}/users/delete/:id", "host": ["{{baseUrl}}"], "path": ["users", "delete", ":id"] } } }
+      ]
+    }
+  ]
+}

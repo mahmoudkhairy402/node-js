@@ -56,7 +56,6 @@ userSchema.methods.generateAuthToken = function () {
   return token;
 };
 
-
 export const validateUserLogin = (data) => {
   const schema = Joi.object({
     email: Joi.string().email().required(),
@@ -69,7 +68,7 @@ export const validateUserRegistration = (data) => {
     userName: Joi.string().min(3).max(100).required(),
     email: Joi.string().email().required(),
     password: Joi.string().min(8).max(100).required(),
-    // role: Joi.string().valid("user", "admin").optional(),
+    role: Joi.string().valid("user", "admin").optional(),
   });
   return schema.validate(data);
 };
